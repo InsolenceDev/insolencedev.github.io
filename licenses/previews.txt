@@ -1,0 +1,42 @@
+Directory previews
+
+The WebP images in previews/ are compressed copies of the desktop screenshots
+in each project's docs/preview.png. Large screenshots were scaled down to
+1,440 pixels wide. The previews show sample data and the applications' own
+illustrations. Each project's Source code link leads to its repository,
+including its license and credits for software, icons and fonts.
+
+Pixelhaul photograph
+
+“Morning Fog on the Towers of the Virgin” by Sierra Coon, Zion National Park /
+National Park Service, January 2015.
+https://www.flickr.com/photos/zionnps/16196427359/
+https://commons.wikimedia.org/wiki/File:Morning_Fog_on_the_Towers_of_the_Virgin.jpg
+
+Creative Commons Attribution 2.0 Generic (CC BY 2.0)
+https://creativecommons.org/licenses/by/2.0/
+
+Pixelhaul resized and re-encoded the photograph. Its screenshot shows the
+sample and a converted copy in the comparison editor. This directory converted
+that screenshot to WebP. Keep this credit when sharing the preview.
+https://github.com/InsolenceDev/pixelhaul/blob/main/THIRD_PARTY.md
+
+Original illustrations
+
+Cuecraft's balloon and valley, Inklift's North Pier flyer and Leafbind's
+sample guides are original artwork from those projects.
+https://github.com/InsolenceDev/cuecraft
+https://github.com/InsolenceDev/inklift
+https://github.com/InsolenceDev/leafbind
+
+Application licenses
+
+Rowshift is licensed under Apache 2.0. Its interface is original to Rowshift.
+Copyright 2026 Insolence
+https://github.com/InsolenceDev/rowshift/blob/main/LICENSE
+https://github.com/InsolenceDev/rowshift/blob/main/public/NOTICE.txt
+
+The other applications are MIT licensed. The MIT terms appear in this
+directory's LICENSE. The photograph above retains its separate license.
+Copyright (c) 2026 Insolence (Chromatic Proof and Pressmark)
+Copyright (c) 2026 InsolenceDev (the other MIT-licensed applications)

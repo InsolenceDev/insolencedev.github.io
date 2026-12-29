@@ -1,0 +1,135 @@
+import Fuse from 'fuse.js'
+
+export const profile='https://github.com/InsolenceDev'
+export const categories=['All tools','Work','Media','Data & AI','Design']
+export const catalog = [
+  {
+    id:'pixelhaul', name:'Pixelhaul', category:'Media', icon:'images', tint:'sky',
+    task:'Resize and compress a batch of photos',
+    example:'Zoom in on Zion Canyon and drag the divider to compare the original with the compressed photo. Add your own images to download a batch as a ZIP.',
+    keywords:'picture images photos jpeg jpg webp png convert image optimizer reduce shrink size zip converter smaller scale dimensions',
+  },
+  {
+    id:'inklift',name:'Inklift',category:'Work',icon:'scan-text',tint:'mint',
+    task:'Extract text from an image',
+    example:'Choose Crop and drag around the bottom of the sailing flyer. Select Read crop to find “Meet at the blue gate at 9 am.” Copy the text or save it as a .txt file.',
+    keywords:'ocr scan screenshot scanned copy words english photo picture recognition png jpg jpeg convert converter read',
+  },
+  {
+    id:'billfold',name:'Billfold',category:'Work',icon:'receipt-text',tint:'peach',
+    task:'Create an invoice and save a PDF',
+    example:'Change the Art direction quantity from 6.5 to 7. The total rises to $3,322.19 after discount and tax. Save the invoice as a PDF or an editable draft.',
+    keywords:'freelance billing tax payment printable business client invoices line items generator maker make draft',
+  },
+  {
+    id:'queryquay',name:'Queryquay',category:'Data & AI',icon:'database',tint:'blue',
+    task:'Run SQL on CSV and SQLite files',
+    example:'Singapore leads the port totals with 23,383 tonnes. Choose Cargo mix to group deliveries by cargo instead, then export the results as a CSV.',
+    keywords:'query database table spreadsheet join editor viewer analyze data db',
+  },
+  {
+    id:'promptloom',name:'Promptloom',category:'Data & AI',icon:'text-cursor-input',tint:'lilac',
+    task:'Build a prompt and count tokens',
+    example:'Include old-schedule.txt to add the archived timetable to the launch brief. Watch the token count change, then switch to JSON to inspect each source.',
+    keywords:'ai llm context chatgpt gpt o200k base tokenizer budget window markdown sources token counter builder files',
+  },
+  {
+    id:'spendline',name:'Spendline',category:'Work',icon:'chart-no-axes-combined',tint:'mint',
+    task:'Explore spending from a bank CSV',
+    example:'Select Groceries and search for Meadow. Four purchases add up to $288.44. Change a category and export just the matching rows.',
+    keywords:'money finance expense expenses tracker transactions card statement budget income report analyze data track categorize categories',
+  },
+  {
+    id:'cuecraft',name:'Cuecraft',category:'Media',icon:'captions',tint:'peach',
+    task:'Edit and retime subtitles',
+    example:'Select the second caption. Enter -250 under Shift all cues and choose Shift. The line now starts at 00:00:03.650. Export the track as SRT or WebVTT.',
+    keywords:'video captions editor subtitle shift sync film movie srt vtt webvtt convert timestamps timing fix delay overlap',
+  },
+  {
+    id:'branchview',name:'Branchview',category:'Data & AI',icon:'braces',tint:'blue',
+    task:'Search JSON and export a subtree',
+    example:'Search for temperature_c to find the first reading of 4.8. Press Enter to jump to 8.2, then copy the JSON Pointer for that reading.',
+    keywords:'developer format formatter tree pretty print minify compact viewer object array validate inspect pointer find explore',
+  },
+  {
+    id:'daybridge',name:'Daybridge',category:'Work',icon:'globe',tint:'gold',
+    task:'Plan a meeting across time zones',
+    example:'Set a four-hour meeting for 09:00 in New York on March 22, 2027. Move it to March 29. Berlin’s clocks have changed, so the meeting now ends at 19:00 there.',
+    keywords:'schedule scheduler timezone world clock international daylight saving remote team calendar invite ics availability working hours convert converter planner overlap',
+  },
+  {
+    id:'leafbind',name:'Leafbind',category:'Work',icon:'files',tint:'mint',
+    task:'Merge, rotate and rearrange PDF pages',
+    example:'Select pages 2 and 6 in the sample guides. In Export PDF, choose Selected pages to make a two-page booklet with selectable text.',
+    keywords:'combine join split extract reorder document organize delete remove editor booklet',
+  },
+  {
+    id:'wavecut',name:'Wavecut',category:'Media',icon:'audio-lines',tint:'lilac',
+    task:'Trim audio and add fades',
+    example:'Play the nine seconds of surf between the yellow handles. Turn on Loop selection to hear where the clip repeats, then adjust the fades and choose Export WAV.',
+    keywords:'sound recording voice memo mp3 music cut volume podcast fade out gain edit waveform wav trimmer clip normalize',
+  },
+  {
+    id:'chromatic-proof',name:'Chromatic Proof',category:'Design',icon:'contrast',tint:'gold',
+    task:'Check color contrast against WCAG',
+    example:'On white, #777777 falls just short of AA for normal text. Choose the suggested #767676 to raise the contrast ratio from 4.47 to 4.54, then copy the CSS.',
+    keywords:'accessibility a11y aa aaa text colour colors checker palette hex design measure ratio css accessible',
+    hash:'#777777-on-FFFFFF/article',
+  },
+  {
+    id:'rowshift',name:'Rowshift',category:'Data & AI',icon:'git-compare-arrows',tint:'sky',
+    task:'Compare two CSV files by ID',
+    example:'Search for TR-1046 and select the arrow beside it. The foldaway stool went on backorder as stock fell from 60 to zero. Swap the files to reverse the comparison.',
+    keywords:'diff spreadsheet data changed rows inventory tabular differences find changes',
+  },
+  {
+    id:'pressmark',name:'Pressmark',category:'Design',icon:'qr-code',tint:'peach',
+    task:'Print a sheet of QR labels',
+    example:'Choose Batch, then Try example to lay out ten QR codes. Select Print sheet and choose Save as PDF in your browser’s print dialog.',
+    keywords:'code qrcode generator create make batch stickers spreadsheet a4 letter tsv svg png maker',
+  },
+  {
+    id:'byteplot',name:'Byteplot',category:'Data & AI',icon:'chart-pie',tint:'blue',
+    task:'Find what grew in a folder',
+    example:'Under Compare, choose Try a comparison. Select First cut.mp4 to see why a deleted 780 MB video still appears on the map of an archive that grew by 528 MB.',
+    keywords:'disk storage space usage directory big files treemap scan size snapshot compare report cli large largest taking up drive',
+  },
+].map(tool=>({...tool, href:'https://insolencedev.github.io/'+tool.id+'/'+(tool.hash||''), source:profile+'/'+tool.id}))
+
+const words = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
+const connectors = new Set(words(
+  'the my your in a an or and of to into by from on for with how do i can two 2 between is s file files tool tools'
+))
+
+// Rank a name above a task, a task above an alias, and a whole word above a prefix.
+const terms = catalog.map(tool => [tool.name, tool.task, tool.keywords].map(words))
+const dictionary = new Fuse([...new Set(terms.flat(2))], {threshold: 0.27, distance: 10})
+
+function rank(word, fields) {
+  const exact = fields.findIndex(field => field.includes(word))
+  if (exact >= 0) return exact
+  if (word.length < 3) return Infinity
+  const prefix = fields.findIndex(field => field.some(w => w.startsWith(word)))
+  return prefix < 0 ? Infinity : prefix + 3
+}
+
+export function findTools(query = '', category = categories[0]) {
+  const all = [...new Set(words(query))]
+  const important = all.filter(w => !connectors.has(w))
+  const scores = catalog.map(tool => category === categories[0] || tool.category === category ? 0 : Infinity)
+
+  for (const word of important.length ? important : all) {
+    let ranks = terms.map(fields => rank(word, fields))
+    // A known word stays exact even if its app is outside the selected category.
+    if (word.length >= 4 && !ranks.some(Number.isFinite)) {
+      const hit = dictionary.search(word, {limit: 1})[0]
+      if (hit) ranks = terms.map(fields => rank(hit.item, fields))
+    }
+    for (let i = 0; i < scores.length; i++) scores[i] += ranks[i]
+    if (!scores.some(Number.isFinite)) return []
+  }
+  return catalog.map((tool, i) => ({tool, score: scores[i]}))
+    .filter(r => Number.isFinite(r.score))
+    .sort((a, b) => a.score - b.score)
+    .map(r => r.tool)
+}

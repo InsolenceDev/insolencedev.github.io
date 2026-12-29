@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser tools by Insolence</title>
+  <meta name="description" content="Find a free, open-source browser tool. Edit PDFs and subtitles, compress photos, run SQL, extract text and more. Files stay on your device.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://insolencedev.github.io/">
+  <meta property="og:title" content="Browser tools by Insolence">
+  <meta property="og:description" content="Open-source tools for documents, media, design, data and AI. Try each one with a working example.">
+  <meta property="og:url" content="https://insolencedev.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://insolencedev.github.io/cover.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tools">Skip to tools</a>
+  <header class="mast">
+    <a class="brand" href="./"><img width="32" height="32" src="icon.svg" alt="">Insolence</a>
+    <a class="github" href="https://github.com/InsolenceDev"><i data-icon="github"></i>GitHub<i data-icon="arrow-up-right"></i></a>
+  </header>
+  <main>
+    <div class="explorer">
+      <h1>Browser tools</h1>
+      <p class="intro"><!-- total --> free, open-source tools. Your files stay on your device.</p>
+      <div class="filters" hidden>
+        <search>
+          <i data-icon="search"></i>
+          <input id="query" aria-label="Search tools" type="search" maxlength="160" placeholder="Search by task, file type or name" autocomplete="off" spellcheck="false" aria-controls="tools">
+          <button class="clear" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+        </search>
+        <div class="categories" role="group" aria-label="Filter tools"></div>
+        <div class="sr" role="status" id="count"></div>
+      </div>
+      <noscript>Choose a tool to open its example or follow the code icon to GitHub.</noscript>
+      <ul id="tools" tabindex="-1" aria-label="Browser tools"><!-- listing --></ul>
+      <div id="empty" hidden>
+        <h2>No matching tools</h2>
+        <p>Try a file type like PDF, CSV or WAV.</p>
+        <button id="reset">Show all tools</button>
+      </div>
+    </div>
+    <aside id="stage" hidden aria-label="Tool preview">
+      <section id="preview" aria-labelledby="name">
+        <a id="demo" class="picture" tabindex="-1" aria-hidden="true">
+          <span class="art" aria-hidden="true"></span>
+          <img alt="" id="sample" width="1360" height="900">
+        </a>
+        <div class="details">
+          <div class="headline">
+            <h2 id="name"></h2>
+            <a id="launch" class="primary">Open tool<i data-icon="arrow-up-right"></i></a>
+          </div>
+          <p id="task"></p>
+          <p class="example"><strong>Try it</strong> <span id="example"></span></p>
+          <div class="actions">
+            <a id="source"><i data-icon="code"></i>Source code</a>
+            <button id="share"><i data-icon="link"></i><span>Copy link</span></button>
+          </div>
+          <div role="status" id="notice" class="sr"></div>
+          <input readonly hidden id="manual" aria-label="Link to this preview">
+        </div>
+      </section>
+    </aside>
+    <dialog aria-labelledby="name" id="sheet">
+      <form method="dialog"><button aria-label="Close preview" autofocus><i data-icon="x"></i></button></form>
+    </dialog>
+  </main>
+  <footer>
+    <span>Built by <a href="https://github.com/InsolenceDev">Insolence</a></span>
+    <a href="https://github.com/InsolenceDev/insolencedev.github.io">Directory source</a>
+    <a href="credits.txt">Credits &amp; licenses</a>
+  </footer>
+</body>
+</html>
