@@ -17,7 +17,11 @@ let copyTimer
 
 function setAddress(tool) {
   const hash = tool ? '#' + tool.id : ''
-  if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash)
+  if (location.hash !== hash) {
+    const address = new URL(location.href)
+    address.hash = hash
+    history.replaceState(null, '', address)
+  }
   document.title = tool ? tool.name + ' · ' + defaultTitle : defaultTitle
 }
 
@@ -41,7 +45,7 @@ function show(tool, open = false) {
     current = tool
     resetCopy()
     preview.className = tool.tint
-    $('#sample').src = tool.id + '.webp'
+    $('#sample').src = rows.get(tool.id).dataset.preview || tool.id + '.webp'
     $('#name').textContent = tool.name
     $('#task').textContent = tool.task
     $('#example').textContent = tool.example
@@ -154,6 +158,12 @@ list.addEventListener('keydown', event => {
   if (event.key === 'ArrowUp' && !index) query.focus()
   else focusRow(keys[event.key])
 })
+// Keep the active filters and preview URL when skipping past the search form.
+$('.skip').addEventListener('click', event => {
+  event.preventDefault()
+  const target = matches.length ? list : $('#reset')
+  target.focus()
+})
 query.addEventListener('input', () => filter())
 query.addEventListener('keydown', event => {
   if (event.isComposing || !matches.length) return
@@ -175,7 +185,12 @@ $('.clear').addEventListener('click', () => {
 $('#reset').addEventListener('click', reset)
 $('#share').addEventListener('click', async () => {
   const tool = current
-  const link = location.origin + location.pathname + '#' + tool.id
+  // A standalone copy must never include a local path in a shared link.
+  const base = location.protocol === 'file:' ? $('link[rel=canonical]').href : location.href
+  const address = new URL(base)
+  address.search = ''
+  address.hash = tool.id
+  const link = address.href
   resetCopy()
   try {
     await navigator.clipboard.writeText(link)

@@ -23,6 +23,13 @@ https://github.com/InsolenceDev/pixelhaul/blob/main/THIRD_PARTY.md
 
 Original illustrations
 
+Veilshot's fictional ticket, Keepone's sample prints and Folioshift's coastal
+illustrations were created for those applications. Draftpick shows sample text.
+https://github.com/InsolenceDev/veilshot
+https://github.com/InsolenceDev/keepone
+https://github.com/InsolenceDev/folioshift
+https://github.com/InsolenceDev/draftpick
+
 Cuecraft's balloon and valley, Inklift's North Pier flyer and Leafbind's
 sample guides are original artwork from those projects.
 https://github.com/InsolenceDev/cuecraft

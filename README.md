@@ -1,6 +1,6 @@
 # Browser tools by Insolence
 
-[Search 15 open-source tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and a link to the source. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
+[Search 19 open-source tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and a link to the source. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
 
 [![The tool directory with Pixelhaul’s photo comparison open beside the results](docs/preview.png)](https://insolencedev.github.io/#pixelhaul)
 
@@ -8,6 +8,9 @@ The Pixelhaul preview includes [*Morning Fog on the Towers of the Virgin*](https
 
 ## Try a task
 
+- Open [Veilshot](https://insolencedev.github.io/#veilshot) and draw a box over the booking code on a train ticket. Save a flattened PNG and check the result.
+- Find five extra copies in a set of twelve files with [Keepone](https://insolencedev.github.io/#keepone). Rename a batch and save a name map with [Folioshift](https://insolencedev.github.io/#folioshift).
+- Use [Draftpick](https://insolencedev.github.io/#draftpick) to keep Friday in the invitation while accepting the other five edits.
 - Search for `csv` and choose **Data & AI**. Open [Rowshift](https://insolencedev.github.io/#rowshift) to compare inventory by SKU or [Queryquay](https://insolencedev.github.io/#queryquay) to run SQL on a table. Switch to **Work** for [Spendline](https://insolencedev.github.io/#spendline) and its sample bank statement.
 - Search for `merge PDF` and open [Leafbind](https://insolencedev.github.io/#leafbind). Select a page from each sample guide and choose **Export PDF → Selected pages** to make a two-page booklet.
 
@@ -37,6 +40,12 @@ npm run dev
 ```
 
 Open [127.0.0.1:4193](http://127.0.0.1:4193/). Restart the command after edits to rebuild `dist/`.
+
+## Take the directory offline
+
+After installing dependencies, run `npm run preview:offline`. Open the generated `Insolence-preview.html` in your browser. Search, screenshots, sample instructions and credits work without a connection. The apps and repositories still open online. **Copy link** uses the public directory address so your local file path stays private.
+
+Run `npm run test:offline` to rebuild the file and check every embedded screenshot, both sharing methods, mobile search and the credits download with networking disabled.
 
 ## Test and update
 

@@ -5,7 +5,7 @@ import {catalog, categories, findTools, profile} from '../src/catalog.js'
 const ids = (query, category) => findTools(query, category).map(tool => tool.id)
 
 test('each directory entry has a distinct app, working example and source destination', () => {
-  assert.equal(catalog.length, 15)
+  assert.equal(catalog.length, 19)
   assert.equal(new Set(catalog.map(tool => tool.id)).size, catalog.length)
   assert.equal(profile, 'https://github.com/InsolenceDev')
   for (const tool of catalog) {
@@ -43,6 +43,20 @@ test('empty searches and category filters keep the curated order', () => {
 
 test('plain-language queries find tools without knowing their names', () => {
   for (const [query, id] of [
+    ['redact screenshots', 'veilshot'],
+    ['redact text in a screenshot', 'veilshot'],
+    ['hide text', 'veilshot'],
+    ['hide personal details', 'veilshot'],
+    ['remove duplicate files', 'keepone'],
+    ['duplicate photo finder', 'keepone'],
+    ['folder cleanup', 'keepone'],
+    ['text diff', 'draftpick'],
+    ['text comparison', 'draftpick'],
+    ['diff checker', 'draftpick'],
+    ['compare two drafts', 'draftpick'],
+    ['batch rename', 'folioshift'],
+    ['rename pictures', 'folioshift'],
+    ['rename photos in bulk', 'folioshift'],
     ['compress photos', 'pixelhaul'],
     ['How do I convert an image to text?', 'inklift'],
     ['invoice generator', 'billfold'],
@@ -66,7 +80,7 @@ test('prefixes and misspellings still require a match for every meaningful word'
   assert.deepEqual(ids('compres photos'), ['pixelhaul'])
   assert.deepEqual(ids('invoce'), ['billfold'])
   assert.deepEqual(ids('comrpess photos'), ['pixelhaul'])
-  assert.deepEqual(ids('WebP'), ['pixelhaul'])
+  assert.deepEqual(ids('WebP'), ['pixelhaul', 'veilshot'])
   assert.deepEqual(ids('WebVTT'), ['cuecraft'])
   assert.deepEqual(ids('compress PDF'), [])
   assert.deepEqual(ids('CSV PDF'), [])

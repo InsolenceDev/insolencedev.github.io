@@ -10,6 +10,12 @@ export const catalog = [
     keywords:'picture images photos jpeg jpg webp png convert image optimizer reduce shrink size zip converter smaller scale dimensions',
   },
   {
+    id:'veilshot',name:'Veilshot',category:'Design',icon:'scan-eye',tint:'lilac',
+    task:'Redact a screenshot before sharing',
+    example:'Drag a box over the booking code on the sample train ticket. Choose Review to check the edges, then Save PNG to flatten the boxes into the picture.',
+    keywords:'privacy hide cover black out censor sensitive information personal details private image photos png jpeg jpg webp redaction screenshot screenshots block mask text name blackout',
+  },
+  {
     id:'inklift',name:'Inklift',category:'Work',icon:'scan-text',tint:'mint',
     task:'Extract text from an image',
     example:'Choose Crop and drag around the bottom of the sailing flyer. Select Read crop to find “Meet at the blue gate at 9 am.” Copy the text or save it as a .txt file.',
@@ -20,6 +26,12 @@ export const catalog = [
     task:'Create an invoice and save a PDF',
     example:'Change the Art direction quantity from 6.5 to 7. The total rises to $3,322.19 after discount and tax. Save the invoice as a PDF or an editable draft.',
     keywords:'freelance billing tax payment printable business client invoices line items generator maker make draft',
+  },
+  {
+    id:'keepone',name:'Keepone',category:'Work',icon:'copy-check',tint:'mint',
+    task:'Find exact duplicate files',
+    example:'Open Review files and filter by Excluded. Five of the twelve sample files are extra copies. Save the report or download a ZIP with the seven files you kept.',
+    keywords:'folder remove copies cleanup deduplicate duplicates dupe identical match zip disk space organize clean free delete deduplication photos images finder',
   },
   {
     id:'queryquay',name:'Queryquay',category:'Data & AI',icon:'database',tint:'blue',
@@ -40,6 +52,12 @@ export const catalog = [
     keywords:'money finance expense expenses tracker transactions card statement budget income report analyze data track categorize categories',
   },
   {
+    id:'draftpick',name:'Draftpick',category:'Work',icon:'file-diff',tint:'sky',
+    task:'Compare two drafts and merge edits',
+    example:'Switch Saturday back to Friday in the first edit. The merged text keeps the other five changes. Choose Save .txt to download your version.',
+    keywords:'text diff differences compare document changes revisions accept reject word line plain editor review txt markdown side by side comparison checker strings notes',
+  },
+  {
     id:'cuecraft',name:'Cuecraft',category:'Media',icon:'captions',tint:'peach',
     task:'Edit and retime subtitles',
     example:'Select the second caption. Enter -250 under Shift all cues and choose Shift. The line now starts at 00:00:03.650. Export the track as SRT or WebVTT.',
@@ -50,6 +68,12 @@ export const catalog = [
     task:'Search JSON and export a subtree',
     example:'Search for temperature_c to find the first reading of 4.8. Press Enter to jump to 8.2, then copy the JSON Pointer for that reading.',
     keywords:'developer format formatter tree pretty print minify compact viewer object array validate inspect pointer find explore',
+  },
+  {
+    id:'folioshift',name:'Folioshift',category:'Work',icon:'folder-pen',tint:'peach',
+    task:'Rename files in bulk',
+    example:'Choose No numbers to see six conflicting names. Set Numbering to Before name and Start at to 18. Save the name map or download the renamed prints as a ZIP.',
+    keywords:'batch renamer rename multiple names naming prefix suffix photos images pictures find replace numbering zip mass organize filename filenames',
   },
   {
     id:'daybridge',name:'Daybridge',category:'Work',icon:'globe',tint:'gold',
