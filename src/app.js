@@ -51,6 +51,15 @@ function show(tool, open = false) {
     $('#example').textContent = tool.example
     $('#source').href = tool.source
     $('#source').setAttribute('aria-label', tool.name + ' source code')
+    const cli = $('#cli')
+    cli.hidden = !tool.cli
+    if (tool.cli) {
+      cli.href = tool.source + '#' + tool.cli
+      cli.setAttribute('aria-label', tool.name + ' CLI guide')
+    } else {
+      cli.removeAttribute('href')
+      cli.removeAttribute('aria-label')
+    }
     $('#launch').href = $('#demo').href = tool.href
     $('#launch').setAttribute('aria-label', 'Open tool: ' + tool.name)
   }

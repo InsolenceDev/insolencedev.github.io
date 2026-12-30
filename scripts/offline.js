@@ -27,7 +27,7 @@ const html = (await read('index.html'))
   .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + styles + '</style>')
   .replace('<script type="module" src="app.js"></script>', () => '<script type="module">' + script + '</script>')
   .replace(/<li data-id="([^"]+)"/g, (row, id) => row + ' data-preview="' + images.get(id) + '"')
-  .replace(' free, open-source tools. Your files stay on your device.', ' previews available offline. Open tools and source code online.')
+  .replace(' free browser demos. Your files stay on your device.', ' previews available offline. Open tools and source code online.')
 
 await writeFile('Insolence-preview.html', html)
 console.log('Created Insolence-preview.html')

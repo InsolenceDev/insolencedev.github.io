@@ -36,6 +36,15 @@ https://github.com/InsolenceDev/cuecraft
 https://github.com/InsolenceDev/inklift
 https://github.com/InsolenceDev/leafbind
 
+Developer tools
+
+The four developer previews show a synthetic rate-limit fixture, sample
+support replies, a fictional Orders API and example esbuild output.
+https://github.com/InsolenceDev/streamstub
+https://github.com/InsolenceDev/evaldelta
+https://github.com/InsolenceDev/schemashift
+https://github.com/InsolenceDev/bundletrail
+
 Application licenses
 
 Rowshift is licensed under Apache 2.0. Its interface is original to Rowshift.

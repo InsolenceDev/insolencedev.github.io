@@ -46,6 +46,8 @@ await run(async ({ page, context, fit, scan }) => {
     assert.equal(await page.locator('#name').textContent(), tool.name)
     assert.equal(await page.locator('#example').textContent(), tool.example)
     assert.equal(await page.locator('#source').getAttribute('href'), tool.source)
+    assert.equal(await page.locator('#cli').isVisible(), Boolean(tool.cli))
+    assert.equal(await page.locator('#cli').getAttribute('href'), tool.cli ? tool.source + '#' + tool.cli : null)
     for (const link of [row(tool.id).locator('.jump'), page.locator('#launch'), page.locator('#demo')]) {
       assert.equal(await link.getAttribute('href'), tool.href)
     }
@@ -61,6 +63,16 @@ await run(async ({ page, context, fit, scan }) => {
   }
   await fit(1360)
 
+  await category('Developer tools').click()
+  assert.deepEqual(await results(), ['streamstub', 'evaldelta', 'schemashift', 'bundletrail'])
+  await query.fill('openapi')
+  assert.deepEqual(await results(), ['schemashift'])
+  assert.equal(await page.locator('#cli').getAttribute('href'), 'https://github.com/InsolenceDev/schemashift#try-it-locally')
+  await category('All tools').click()
+  await query.fill('AI testing')
+  assert.deepEqual(await results(), ['streamstub', 'evaldelta'])
+  await query.fill('CLI')
+  assert.deepEqual(await results(), catalog.filter(t => t.cli).map(t => t.id))
   await query.fill('CSV')
   assert.deepEqual(await results(), ['queryquay', 'spendline', 'rowshift'])
   assert.equal(page.url(), base.href)

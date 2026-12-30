@@ -1,8 +1,36 @@
 import Fuse from 'fuse.js'
 
 export const profile='https://github.com/InsolenceDev'
-export const categories=['All tools','Work','Media','Data & AI','Design']
+export const categories=['All tools','Developer tools','Work','Media','Data & AI','Design']
 export const catalog = [
+  {
+    id:'streamstub',name:'Streamstub',category:'Developer tools',icon:'activity',tint:'mint',
+    task:'Replay OpenAI streams and retries',
+    example:'Choose Retry 429 and press Replay. Watch the client wait 800 ms before the next request, then inspect each chunk of the reply. Save the fixture to test your own client locally.',
+    keywords:'ai llm mock server local offline sdk api streaming sse disconnect rate limit limiting error retry 429 fixture open ai responses chat completions tool calls test testing clients',
+    cli:'quick-start',
+  },
+  {
+    id:'evaldelta',name:'Evaldelta',category:'Developer tools',icon:'chart-no-axes-column',tint:'lilac',
+    task:'Compare two LLM evaluation runs',
+    example:'Select refund-window to see a 14-day refund policy turn into a 30-day promise. Sort by Score drop to find other answers that got worse despite a cheaper run.',
+    keywords:'ai eval evals evaluations regression regressions compare model promptfoo json jsonl scores pass fail latency cost quality budget coverage diff benchmark testing',
+    cli:'try-a-failing-run',
+  },
+  {
+    id:'schemashift',name:'Schemashift',category:'Developer tools',icon:'file-code-2',tint:'sky',
+    task:'Find breaking OpenAPI changes',
+    example:'Filter by Breaking and inspect the new “refunded” status. Jump to line 64 in the proposed spec to see why an existing client could reject this response.',
+    keywords:'api contracts specs specifications open api swagger schema diff compare check review json yaml compatibility validation change endpoint response enum',
+    cli:'try-it-locally',
+  },
+  {
+    id:'bundletrail',name:'Bundletrail',category:'Developer tools',icon:'package-open',tint:'peach',
+    task:'Trace JavaScript bundle growth',
+    example:'Select highlight.js and follow the import trail to render.ts. A static import adds 53,693 bytes to the initial load even though the whole build shrank by 17 bytes.',
+    keywords:'esbuild bundle analyzer metafile metafiles diff js chunks imports size compare track startup initial load bytes performance lazy loading dependency budget',
+    cli:'reproduce-the-regression',
+  },
   {
     id:'pixelhaul', name:'Pixelhaul', category:'Media', icon:'images', tint:'sky',
     task:'Resize and compress a batch of photos',
@@ -117,6 +145,7 @@ export const catalog = [
     task:'Find what grew in a folder',
     example:'Under Compare, choose Try a comparison. Select First cut.mp4 to see why a deleted 780 MB video still appears on the map of an archive that grew by 528 MB.',
     keywords:'disk storage space usage directory big files treemap scan size snapshot compare report cli large largest taking up drive',
+    cli:'command-line',
   },
 ].map(tool=>({...tool, href:'https://insolencedev.github.io/'+tool.id+'/'+(tool.hash||''), source:profile+'/'+tool.id}))
 
@@ -126,13 +155,17 @@ const connectors = new Set(words(
 ))
 
 // Rank a name above a task, a task above an alias, and a whole word above a prefix.
-const terms = catalog.map(tool => [tool.name, tool.task, tool.keywords].map(words))
+const terms = catalog.map(tool => [
+  tool.name, tool.task,
+  [tool.keywords, tool.cli && 'cli command line terminal node', tool.category === 'Developer tools' && 'developer developers ci'].filter(Boolean).join(' '),
+].map(words))
 const dictionary = new Fuse([...new Set(terms.flat(2))], {threshold: 0.27, distance: 10})
 
 function rank(word, fields) {
   const exact = fields.findIndex(field => field.includes(word))
   if (exact >= 0) return exact
-  if (word.length < 3) return Infinity
+  // CLI is a capability. Matching prefixes like "client" and "clip" adds unrelated apps.
+  if (word.length < 3 || word === 'cli') return Infinity
   const prefix = fields.findIndex(field => field.some(w => w.startsWith(word)))
   return prefix < 0 ? Infinity : prefix + 3
 }

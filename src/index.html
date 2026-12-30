@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Browser tools by Insolence</title>
-  <meta name="description" content="Find a free, open-source browser tool. Edit PDFs and subtitles, compress photos, run SQL, extract text and more. Files stay on your device.">
+  <title>Open-source tools by Insolence</title>
+  <meta name="description" content="Try free browser tools and local CLIs. Test AI clients, compare LLM evaluations, check OpenAPI changes and trace bundle growth. Files stay on your device.">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://insolencedev.github.io/">
-  <meta property="og:title" content="Browser tools by Insolence">
-  <meta property="og:description" content="Open-source tools for documents, media, design, data and AI. Try each one with a working example.">
+  <meta property="og:title" content="Open-source tools by Insolence">
+  <meta property="og:description" content="Developer tools, AI testing, documents, media, design and data. Try a working example in your browser.">
   <meta property="og:url" content="https://insolencedev.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://insolencedev.github.io/cover.png">
@@ -27,8 +27,8 @@
   </header>
   <main>
     <div class="explorer">
-      <h1>Browser tools</h1>
-      <p class="intro"><!-- total --> free, open-source tools. Your files stay on your device.</p>
+      <h1>Open-source tools</h1>
+      <p class="intro"><!-- total --> free browser demos. Your files stay on your device.</p>
       <div class="filters" hidden>
         <search>
           <i data-icon="search"></i>
@@ -42,7 +42,7 @@
       <ul id="tools" tabindex="-1" aria-label="Browser tools"><!-- listing --></ul>
       <div id="empty" hidden>
         <h2>No matching tools</h2>
-        <p>Try a file type like PDF, CSV or WAV.</p>
+        <p>Try a keyword like OpenAPI, PDF or CSV.</p>
         <button id="reset">Show all tools</button>
       </div>
     </div>
@@ -61,6 +61,7 @@
           <p class="example"><strong>Try it</strong> <span id="example"></span></p>
           <div class="actions">
             <a id="source"><i data-icon="code"></i>Source code</a>
+            <a id="cli" hidden><i data-icon="terminal"></i>CLI guide</a>
             <button id="share"><i data-icon="link"></i><span>Copy link</span></button>
           </div>
           <div role="status" id="notice" class="sr"></div>

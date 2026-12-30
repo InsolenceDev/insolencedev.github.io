@@ -1,10 +1,19 @@
-# Browser tools by Insolence
+# Open-source tools by Insolence
 
-[Search 19 open-source tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and a link to the source. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
+[Search 23 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
 
-[![The tool directory with Pixelhaul’s photo comparison open beside the results](docs/preview.png)](https://insolencedev.github.io/#pixelhaul)
+[![The tool directory showing Streamstub’s retry timeline and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#streamstub)
 
-The Pixelhaul preview includes [*Morning Fog on the Towers of the Virgin*](https://www.flickr.com/photos/zionnps/16196427359/) by Sierra Coon, Zion National Park / NPS, resized and re-encoded under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+## Developer tools
+
+Choose **Developer tools** to try these examples in the browser. Each CLI guide shows how to run the same example from a local checkout.
+
+| Browser demo | What to look for | CLI guide |
+| --- | --- | --- |
+| [Streamstub](https://insolencedev.github.io/streamstub/) | Replay a rate limit followed by a successful retry. Save the fixture to test your own client. | [Test an OpenAI client](https://github.com/InsolenceDev/streamstub#quick-start) |
+| [Evaldelta](https://insolencedev.github.io/evaldelta/) | The cheaper run has the same case count. Find the missing case and three regressions. | [Compare LLM evaluations](https://github.com/InsolenceDev/evaldelta#try-a-failing-run) |
+| [Schemashift](https://insolencedev.github.io/schemashift/) | Find the new `refunded` status that an existing API client might reject. | [Check OpenAPI changes](https://github.com/InsolenceDev/schemashift#try-it-locally) |
+| [Bundletrail](https://insolencedev.github.io/bundletrail/) | Trace a 53,693-byte increase in the initial load back to a changed import. | [Compare esbuild metafiles](https://github.com/InsolenceDev/bundletrail#reproduce-the-regression) |
 
 ## Try a task
 
@@ -57,8 +66,10 @@ npm run test:browser
 
 The browser checks use Playwright and axe with an installed copy of Edge on Windows or Chrome elsewhere. Set `BROWSER_CHANNEL` to `chrome` or `msedge` to override the default. Run `npm run test:browser -- --preview` to refresh the desktop and mobile screenshots in `docs/`.
 
-To add a tool, use its repository name as the ID in [the catalog](src/catalog.js). Add a screenshot at `previews/<id>.webp`, record its [credits](licenses/previews.txt) and update the count and search cases in [the tests](test/catalog.test.js). The [Pages workflow](.github/workflows/pages.yml) publishes the tested build from `main`.
+To add a tool, use its repository name as the ID in [the catalog](src/catalog.js). For a command-line tool, set `cli` to the README heading anchor without the leading `#`. Add a screenshot at `previews/<id>.webp`, record its [credits](licenses/previews.txt) and update the count and search cases in [the tests](test/catalog.test.js). The [Pages workflow](.github/workflows/pages.yml) publishes the tested build from `main`.
 
 ## License
 
 The directory code uses the [MIT license](LICENSE). See [third-party notices](licenses/) for Fuse.js, Lucide, Bricolage Grotesque, Figtree and the project previews. The deployed site includes [all credits](https://insolencedev.github.io/credits.txt).
+
+The Pixelhaul preview includes [*Morning Fog on the Towers of the Virgin*](https://www.flickr.com/photos/zionnps/16196427359/) by Sierra Coon, Zion National Park / NPS, resized and re-encoded under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
