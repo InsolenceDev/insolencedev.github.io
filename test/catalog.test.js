@@ -5,7 +5,7 @@ import {catalog, categories, findTools, profile} from '../src/catalog.js'
 const ids = (query, category) => findTools(query, category).map(tool => tool.id)
 
 test('each directory entry has a distinct app, working example and source destination', () => {
-  assert.equal(catalog.length, 23)
+  assert.equal(catalog.length, 26)
   assert.equal(new Set(catalog.map(tool => tool.id)).size, catalog.length)
   assert.equal(profile, 'https://github.com/InsolenceDev')
   for (const tool of catalog) {
@@ -15,7 +15,7 @@ test('each directory entry has a distinct app, working example and source destin
       assert.ok(tool[key]?.trim(), `${tool.id} has no ${key}`)
     }
     assert.equal(tool.source, `${profile}/${tool.id}`)
-    if (tool.cli) assert.match(tool.cli, /^[a-z]+(-[a-z]+)*$/)
+    if (tool.cli) assert.match(tool.cli, /^[a-z0-9]+(-[a-z0-9]+)*$/)
     const demo = new URL(tool.href)
     assert.equal(demo.origin, 'https://insolencedev.github.io')
     assert.equal(demo.pathname, `/${tool.id}/`)
@@ -44,6 +44,15 @@ test('empty searches and category filters keep the curated order', () => {
 
 test('plain-language queries find tools without knowing their names', () => {
   for (const [query, id] of [
+    ['MCP schema regressions', 'mcprobe'],
+    ['token bloat', 'mcprobe'],
+    ['stdout leak', 'mcprobe'],
+    ['pack repo for LLM', 'ctxpack'],
+    ['codebase to prompt', 'ctxpack'],
+    ['redact secrets', 'ctxpack'],
+    ['prompt cache', 'traceflame'],
+    ['agent session cost', 'traceflame'],
+    ['Claude Code logs', 'traceflame'],
     ['mock OpenAI server', 'streamstub'],
     ['test AI clients', 'streamstub'],
     ['rate limiting', 'streamstub'],
@@ -90,6 +99,12 @@ test('plain-language queries find tools without knowing their names', () => {
 
 test('developer project descriptions and CLI links also work as searches', () => {
   for (const [query, id] of [
+    ['Catch MCP regressions in CI', 'mcprobe'],
+    ['MCP token budget', 'mcprobe'],
+    ['Pack a repository for an LLM', 'ctxpack'],
+    ['secret-safe context packer', 'ctxpack'],
+    ['Profile Codex CLI logs', 'traceflame'],
+    ['prompt cache busts', 'traceflame'],
     ['Test an AI client offline', 'streamstub'],
     ['Test an OpenAI client', 'streamstub'],
     ['Compare LLM evaluations', 'evaldelta'],
@@ -101,17 +116,18 @@ test('developer project descriptions and CLI links also work as searches', () =>
 })
 
 test('developer tools are featured in order and link to local CLI instructions', () => {
-  const dev = ['streamstub', 'evaldelta', 'schemashift', 'bundletrail']
-  assert.deepEqual(ids().slice(0, 4), dev)
+  const dev = ['mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail']
+  assert.deepEqual(ids().slice(0, dev.length), dev)
   assert.deepEqual(ids('', 'Developer tools'), dev)
   assert.deepEqual(ids('cli', 'Developer tools'), dev)
   assert.deepEqual(ids('CLI'), [...dev, 'byteplot'])
   for (const query of ['AI testing', 'LLM testing']) {
-    assert.deepEqual(ids(query).sort(), ['evaldelta', 'streamstub'], query)
+    assert.deepEqual(ids(query).sort(), ['evaldelta', 'mcprobe', 'streamstub'], query)
   }
   assert.deepEqual(ids('ci'), dev)
   assert.deepEqual(ids('command line'), [...dev, 'byteplot'])
-  assert.deepEqual(ids('ai', 'Developer tools'), ['streamstub', 'evaldelta'])
+  // Traceflame says AI in its task, so it outranks keyword matches.
+  assert.deepEqual(ids('ai', 'Developer tools'), ['traceflame', 'mcprobe', 'ctxpack', 'streamstub', 'evaldelta'])
 })
 
 test('prefixes and misspellings still require a match for every meaningful word', () => {
@@ -119,6 +135,7 @@ test('prefixes and misspellings still require a match for every meaningful word'
   assert.deepEqual(ids('compres photos'), ['pixelhaul'])
   assert.deepEqual(ids('invoce'), ['billfold'])
   assert.deepEqual(ids('comrpess photos'), ['pixelhaul'])
+  assert.deepEqual(ids('compression'), ['ctxpack'])
   assert.deepEqual(ids('WebP'), ['pixelhaul', 'veilshot'])
   assert.deepEqual(ids('WebVTT'), ['cuecraft'])
   assert.deepEqual(ids('compress PDF'), [])

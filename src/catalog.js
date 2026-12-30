@@ -4,6 +4,27 @@ export const profile='https://github.com/InsolenceDev'
 export const categories=['All tools','Developer tools','Work','Media','Data & AI','Design']
 export const catalog = [
   {
+    id:'mcprobe',name:'mcprobe',category:'Developer tools',icon:'plug-zap',tint:'blue',
+    task:'Catch breaking MCP server changes',
+    example:'Select the red search_incidents bar. That one tool now adds 2,115 estimated tokens to every model turn. Then read the three log lines the candidate server leaked onto stdout, where they break JSON-RPC framing.',
+    keywords:'ai llm agent agents mcp model context protocol tool tools schema schemas contract contracts test testing regression regressions breaking json rpc jsonrpc stdio stdout leak leaks prompt token tokens bloat budget sarif github action replay cassette',
+    cli:'try-a-live-failing-check-in-1-command',
+  },
+  {
+    id:'ctxpack',name:'ctxpack',category:'Developer tools',icon:'file-stack',tint:'gold',
+    task:'Pack a codebase into LLM context',
+    example:'Switch from Skeleton to Full to watch acme-payments grow from 2,512 to 6,009 tokens. Open Redaction Audit to review the five secrets and two local paths removed before packing.',
+    keywords:'ai llm prompt context window repository repo source code pack packer packing token tokens budget skeleton compress compression secret secrets safe redact redaction gitignore git diff xml markdown rust claude',
+    cli:'quick-start',
+  },
+  {
+    id:'traceflame',name:'Traceflame',category:'Developer tools',icon:'flame',tint:'peach',
+    task:'Profile AI coding-agent sessions',
+    example:'Select turn 10, where the prompt cache hit rate fell from 91.2% to 8.4%. Turns 11 to 13 show the same pytest command failing three times. Open Compare / Diff to see the rerun cost 63% less.',
+    keywords:'ai llm agent agents coding codex claude code session sessions trace traces log logs jsonl profiler profile flamegraph prompt cache bust hit cost costs spend token tokens latency retry loop python',
+    cli:'quick-start',
+  },
+  {
     id:'streamstub',name:'Streamstub',category:'Developer tools',icon:'activity',tint:'mint',
     task:'Replay OpenAI streams and retries',
     example:'Choose Retry 429 and press Replay. Watch the client wait 800 ms before the next request, then inspect each chunk of the reply. Save the fixture to test your own client locally.',

@@ -1,8 +1,8 @@
 # Open-source tools by Insolence
 
-[Search 23 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
+[Search 26 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
 
-[![The tool directory showing Streamstub’s retry timeline and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#streamstub)
+[![The tool directory showing mcprobe’s per-tool token chart and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#mcprobe)
 
 ## Developer tools
 
@@ -10,6 +10,9 @@ Choose **Developer tools** to try these examples in the browser. Each CLI guide 
 
 | Browser demo | What to look for | CLI guide |
 | --- | --- | --- |
+| [mcprobe](https://insolencedev.github.io/mcprobe/) | A release candidate of an MCP server makes eight breaking changes and leaks three log lines onto stdout. | [Catch MCP regressions in CI](https://github.com/InsolenceDev/mcprobe#try-a-live-failing-check-in-1-command) |
+| [ctxpack](https://insolencedev.github.io/ctxpack/) | Skeleton mode packs a sample repository in 2,512 tokens instead of 6,009 and redacts five secrets. | [Pack a repository for an LLM](https://github.com/InsolenceDev/ctxpack#quick-start) |
+| [Traceflame](https://insolencedev.github.io/traceflame/) | Find the turn where the prompt cache hit rate fell from 91.2% to 8.4%, then the retry loop that followed. | [Profile a Codex CLI session](https://github.com/InsolenceDev/traceflame#quick-start) |
 | [Streamstub](https://insolencedev.github.io/streamstub/) | Replay a rate limit followed by a successful retry. Save the fixture to test your own client. | [Test an OpenAI client](https://github.com/InsolenceDev/streamstub#quick-start) |
 | [Evaldelta](https://insolencedev.github.io/evaldelta/) | The cheaper run has the same case count. Find the missing case and three regressions. | [Compare LLM evaluations](https://github.com/InsolenceDev/evaldelta#try-a-failing-run) |
 | [Schemashift](https://insolencedev.github.io/schemashift/) | Find the new `refunded` status that an existing API client might reject. | [Check OpenAPI changes](https://github.com/InsolenceDev/schemashift#try-it-locally) |
