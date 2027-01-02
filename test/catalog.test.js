@@ -5,7 +5,7 @@ import {catalog, categories, findTools, profile} from '../src/catalog.js'
 const ids = (query, category) => findTools(query, category).map(tool => tool.id)
 
 test('each directory entry has a distinct app, working example and source destination', () => {
-  assert.equal(catalog.length, 26)
+  assert.equal(catalog.length, 31)
   assert.equal(new Set(catalog.map(tool => tool.id)).size, catalog.length)
   assert.equal(profile, 'https://github.com/InsolenceDev')
   for (const tool of catalog) {
@@ -44,13 +44,27 @@ test('empty searches and category filters keep the curated order', () => {
 
 test('plain-language queries find tools without knowing their names', () => {
   for (const [query, id] of [
+    ['guard AI agent hooks', 'hookguard'],
+    ['Claude Code PreToolUse firewall', 'hookguard'],
+    ['block git push force', 'hookguard'],
+    ['env drift', 'envdrift'],
+    ['dotenv schema validation', 'envdrift'],
+    ['Docker Compose env leak', 'envdrift'],
+    ['RK4 spring physics', 'kinetic-hooks'],
+    ['React magnetic tilt hooks', 'kinetic-hooks'],
+    ['parallel Git hooks', 'gitpulse'],
+    ['Conventional Commits guard', 'gitpulse'],
+    ['merge conflict pre-commit', 'gitpulse'],
+    ['prompt cache prefix break', 'promptdiff'],
+    ['contradictory directives', 'promptdiff'],
+    ['AGENTS.md diff', 'promptdiff'],
     ['MCP schema regressions', 'mcprobe'],
     ['token bloat', 'mcprobe'],
     ['stdout leak', 'mcprobe'],
     ['pack repo for LLM', 'ctxpack'],
     ['codebase to prompt', 'ctxpack'],
     ['redact secrets', 'ctxpack'],
-    ['prompt cache', 'traceflame'],
+    ['prompt cache busts', 'traceflame'],
     ['agent session cost', 'traceflame'],
     ['Claude Code logs', 'traceflame'],
     ['mock OpenAI server', 'streamstub'],
@@ -99,6 +113,12 @@ test('plain-language queries find tools without knowing their names', () => {
 
 test('developer project descriptions and CLI links also work as searches', () => {
   for (const [query, id] of [
+    ['Guard AI agent tool hooks', 'hookguard'],
+    ['PreToolUse safety policy', 'hookguard'],
+    ['Catch .env and config drift', 'envdrift'],
+    ['Animate UI with RK4 spring hooks', 'kinetic-hooks'],
+    ['Run parallel Git hook guards', 'gitpulse'],
+    ['Diff system prompts and cache breaks', 'promptdiff'],
     ['Catch MCP regressions in CI', 'mcprobe'],
     ['MCP token budget', 'mcprobe'],
     ['Pack a repository for an LLM', 'ctxpack'],
@@ -116,18 +136,24 @@ test('developer project descriptions and CLI links also work as searches', () =>
 })
 
 test('developer tools are featured in order and link to local CLI instructions', () => {
-  const dev = ['mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail']
+  const dev = [
+    'hookguard', 'envdrift', 'kinetic-hooks', 'gitpulse', 'promptdiff',
+    'mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail',
+  ]
+  const devCli = dev.filter(id => id !== 'kinetic-hooks')
   assert.deepEqual(ids().slice(0, dev.length), dev)
   assert.deepEqual(ids('', 'Developer tools'), dev)
-  assert.deepEqual(ids('cli', 'Developer tools'), dev)
-  assert.deepEqual(ids('CLI'), [...dev, 'byteplot'])
+  assert.deepEqual(ids('cli', 'Developer tools'), devCli)
+  assert.deepEqual(ids('CLI'), [...devCli, 'byteplot'])
   for (const query of ['AI testing', 'LLM testing']) {
     assert.deepEqual(ids(query).sort(), ['evaldelta', 'mcprobe', 'streamstub'], query)
   }
   assert.deepEqual(ids('ci'), dev)
-  assert.deepEqual(ids('command line'), [...dev, 'byteplot'])
-  // Traceflame says AI in its task, so it outranks keyword matches.
-  assert.deepEqual(ids('ai', 'Developer tools'), ['traceflame', 'mcprobe', 'ctxpack', 'streamstub', 'evaldelta'])
+  assert.deepEqual(ids('command line'), [...devCli, 'byteplot'])
+  // hookguard and Traceflame say AI in their tasks, so they outrank keyword matches.
+  assert.deepEqual(ids('ai', 'Developer tools'), [
+    'hookguard', 'traceflame', 'promptdiff', 'mcprobe', 'ctxpack', 'streamstub', 'evaldelta',
+  ])
 })
 
 test('prefixes and misspellings still require a match for every meaningful word', () => {

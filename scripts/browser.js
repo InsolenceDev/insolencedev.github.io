@@ -64,7 +64,10 @@ await run(async ({ page, context, fit, scan }) => {
   await fit(1360)
 
   await category('Developer tools').click()
-  assert.deepEqual(await results(), ['mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail'])
+  assert.deepEqual(await results(), [
+    'hookguard', 'envdrift', 'kinetic-hooks', 'gitpulse', 'promptdiff',
+    'mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail',
+  ])
   await query.fill('openapi')
   assert.deepEqual(await results(), ['schemashift'])
   assert.equal(await page.locator('#cli').getAttribute('href'), 'https://github.com/InsolenceDev/schemashift#try-it-locally')

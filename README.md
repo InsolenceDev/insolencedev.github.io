@@ -1,15 +1,20 @@
 # Open-source tools by Insolence
 
-[Search 26 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
+[Search 31 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
 
-[![The tool directory showing mcprobe’s per-tool token chart and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#mcprobe)
+[![The tool directory showing hookguard’s Hook Policy Playground and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#hookguard)
 
 ## Developer tools
 
-Choose **Developer tools** to try these examples in the browser. Each CLI guide shows how to run the same example from a local checkout.
+Choose **Developer tools** to try these examples in the browser. Each guide shows how to run the same tool or library from a local checkout.
 
-| Browser demo | What to look for | CLI guide |
+| Browser demo | What to look for | CLI / usage guide |
 | --- | --- | --- |
+| [hookguard](https://insolencedev.github.io/hookguard/) | A sub-millisecond Rust policy engine blocks `git push --force origin main` and secret reads across Claude Code, Codex CLI and Cursor hooks. | [Guard AI agent hooks](https://github.com/InsolenceDev/hookguard#quick-start) |
+| [envdrift](https://insolencedev.github.io/envdrift/) | Catch five undocumented variables, three schema errors, two dead keys and a redacted secret leak across a polyglot repo, Docker Compose and GitHub Actions. | [Catch .env and CI drift](https://github.com/InsolenceDev/envdrift#quick-start) |
+| [kinetic-hooks](https://insolencedev.github.io/kinetic-hooks/) | Tune a substepped RK4 spring physics bench, magnetic dock, 3D tilt and inertia drag, then copy React hook or Vanilla TS snippets. | [Use the React & DOM hooks](https://github.com/InsolenceDev/kinetic-hooks#quick-start) |
+| [gitpulse](https://insolencedev.github.io/gitpulse/) | Parallel Git hook lanes catch secret leaks, merge conflicts, oversized files and bad Conventional Commits before a commit lands. | [Run parallel Git hooks](https://github.com/InsolenceDev/gitpulse#quick-start) |
+| [promptdiff](https://insolencedev.github.io/promptdiff/) | A volatile sprint block at line 20 cuts prompt-cache retention to 23.4% and adds +$29.05/mo; preview the bottom-reorder fix to recover 79.8%. | [Diff prompts & cache breaks](https://github.com/InsolenceDev/promptdiff#promptdiff-compare) |
 | [mcprobe](https://insolencedev.github.io/mcprobe/) | A release candidate of an MCP server makes eight breaking changes and leaks three log lines onto stdout. | [Catch MCP regressions in CI](https://github.com/InsolenceDev/mcprobe#try-a-live-failing-check-in-1-command) |
 | [ctxpack](https://insolencedev.github.io/ctxpack/) | Skeleton mode packs a sample repository in 2,512 tokens instead of 6,009 and redacts five secrets. | [Pack a repository for an LLM](https://github.com/InsolenceDev/ctxpack#quick-start) |
 | [Traceflame](https://insolencedev.github.io/traceflame/) | Find the turn where the prompt cache hit rate fell from 91.2% to 8.4%, then the retry loop that followed. | [Profile a Codex CLI session](https://github.com/InsolenceDev/traceflame#quick-start) |

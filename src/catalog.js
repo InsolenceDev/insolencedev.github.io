@@ -4,6 +4,40 @@ export const profile='https://github.com/InsolenceDev'
 export const categories=['All tools','Developer tools','Work','Media','Data & AI','Design']
 export const catalog = [
   {
+    id:'hookguard',name:'hookguard',category:'Developer tools',icon:'shield-check',tint:'mint',
+    task:'Guard AI agent tool hooks',
+    example:'Run git push --force origin main in the live playground to watch the Rust token parser block it in under a millisecond with remediation guidance. Inspect the 22-case policy suite and export SARIF 2.1.0.',
+    keywords:'ai llm agent agents coding claude code codex cursor hook hooks pretooluse posttooluse safety security policy guard firewall shell parser toml block deny destructive git push force exfiltration rust sarif',
+    cli:'quick-start',
+  },
+  {
+    id:'envdrift',name:'envdrift',category:'Developer tools',icon:'key-round',tint:'peach',
+    task:'Catch .env and config drift',
+    example:'Filter acme-stack by Undocumented to see five variables missing from .env.example across TypeScript, Python, Rust, Go and GitHub Actions. Open Fix Diff to review the redacted secret leak and synced contract.',
+    keywords:'env dotenv environment variables config drift schema validation secret leak leaks docker compose github actions pre-commit hook sync diff rust sarif',
+    cli:'quick-start',
+  },
+  {
+    id:'kinetic-hooks',name:'kinetic-hooks',category:'Developer tools',icon:'sparkles',tint:'lilac',
+    task:'Animate UI with RK4 spring hooks',
+    example:'Tune stiffness and damping on the RK4 Spring Physics Bench, hover the magnetic dock and 3D tilt cards, then open the Code Drawer to copy either the React hook or Vanilla TS controller.',
+    keywords:'animation animations motion spring physics rk4 react hooks dom controller typescript magnetic pointer tilt 3d spotlight scramble text stagger parallax inertia drag reduced motion ui',
+  },
+  {
+    id:'gitpulse',name:'gitpulse',category:'Developer tools',icon:'git-commit-horizontal',tint:'sky',
+    task:'Run parallel Git hook guards',
+    example:'Run the Failing PR Commit preset to watch parallel hook lanes catch secret leaks, merge conflicts, oversized files and malformed Conventional Commits. Apply the inline fixes and re-run green.',
+    keywords:'git hook hooks pre-commit commit-msg pre-push staged files conventional commits secrets merge conflicts large files debug tokens runner pipeline github action sarif typescript',
+    cli:'quick-start',
+  },
+  {
+    id:'promptdiff',name:'promptdiff',category:'Developer tools',icon:'layers',tint:'gold',
+    task:'Diff system prompts and cache breaks',
+    example:'Inspect the break at line 20 where a volatile sprint block drops cache prefix retention to 23.4% and adds +$29.05/mo. Toggle Preview Bottom-Reorder Fix to restore 79.8% retention and review two conflicting directives.',
+    keywords:'ai llm prompt prompts agents md claude md cursorrules skill system prompt diff semantic cache prefix break contradiction contradictions directives lint placeholder template cost simulator python pre-commit sarif',
+    cli:'promptdiff-compare',
+  },
+  {
     id:'mcprobe',name:'mcprobe',category:'Developer tools',icon:'plug-zap',tint:'blue',
     task:'Catch breaking MCP server changes',
     example:'Select the red search_incidents bar. That one tool now adds 2,115 estimated tokens to every model turn. Then read the three log lines the candidate server leaked onto stdout, where they break JSON-RPC framing.',
