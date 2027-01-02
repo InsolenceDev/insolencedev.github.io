@@ -65,6 +65,7 @@ await run(async ({ page, context, fit, scan }) => {
 
   await category('Developer tools').click()
   assert.deepEqual(await results(), [
+    'actshield', 'miglock', 'rulesmith', 'binshield',
     'hookguard', 'envdrift', 'kinetic-hooks', 'gitpulse', 'promptdiff',
     'mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail',
   ])

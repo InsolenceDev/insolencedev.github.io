@@ -1,8 +1,8 @@
 # Open-source tools by Insolence
 
-[Search 31 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
+[Search 35 tools](https://insolencedev.github.io/) by task, file type or name. Select a result for a screenshot, a short exercise using sample data and links to the source and any CLI guide. The arrow beside each result opens the app directly. [See the mobile layout](docs/mobile.png).
 
-[![The tool directory showing hookguard’s Hook Policy Playground and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#hookguard)
+[![The tool directory showing actshield’s Attack-Surface and Auto-Fix Studio and links to its source and CLI guide](docs/preview.png)](https://insolencedev.github.io/#actshield)
 
 ## Developer tools
 
@@ -10,6 +10,10 @@ Choose **Developer tools** to try these examples in the browser. Each guide show
 
 | Browser demo | What to look for | CLI / usage guide |
 | --- | --- | --- |
+| [actshield](https://insolencedev.github.io/actshield/) | Audit 18 security findings across 12 GitHub Actions rules (`ACT001`–`ACT012`) on an attack-path graph and preview 11 safe YAML auto-fix patches. | [Audit GitHub Actions workflows](https://github.com/InsolenceDev/actshield#quick-start) |
+| [miglock](https://insolencedev.github.io/miglock/) | Spot 10 blocking statements and `ACCESS EXCLUSIVE` table rewrites across PostgreSQL, MySQL and SQLite, then inspect the three-phase zero-downtime SQL rewrite. | [Analyze SQL migration locks](https://github.com/InsolenceDev/miglock#quick-start) |
+| [rulesmith](https://insolencedev.github.io/rulesmith/) | Catch rule drift, Cursor `.mdc` glob loss, Codex TOML MCP drift and hardcoded env tokens across 6 AI agent harnesses, and translate JSON to TOML. | [Sync AI rules & MCP configs](https://github.com/InsolenceDev/rulesmith#quick-start) |
+| [binshield](https://insolencedev.github.io/binshield/) | Inspect PE32+, ELF64, Mach-O 64 and WebAssembly hardening, 7.95-entropy packed RWX sections, leaked PDB paths and release regressions offline. | [Audit binary hardening & diffs](https://github.com/InsolenceDev/binshield#quick-start) |
 | [hookguard](https://insolencedev.github.io/hookguard/) | A sub-millisecond Rust policy engine blocks `git push --force origin main` and secret reads across Claude Code, Codex CLI and Cursor hooks. | [Guard AI agent hooks](https://github.com/InsolenceDev/hookguard#quick-start) |
 | [envdrift](https://insolencedev.github.io/envdrift/) | Catch five undocumented variables, three schema errors, two dead keys and a redacted secret leak across a polyglot repo, Docker Compose and GitHub Actions. | [Catch .env and CI drift](https://github.com/InsolenceDev/envdrift#quick-start) |
 | [kinetic-hooks](https://insolencedev.github.io/kinetic-hooks/) | Tune a substepped RK4 spring physics bench, magnetic dock, 3D tilt and inertia drag, then copy React hook or Vanilla TS snippets. | [Use the React & DOM hooks](https://github.com/InsolenceDev/kinetic-hooks#quick-start) |

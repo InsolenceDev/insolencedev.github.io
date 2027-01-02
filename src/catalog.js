@@ -4,6 +4,34 @@ export const profile='https://github.com/InsolenceDev'
 export const categories=['All tools','Developer tools','Work','Media','Data & AI','Design']
 export const catalog = [
   {
+    id:'actshield',name:'actshield',category:'Developer tools',icon:'shield-alert',tint:'blue',
+    task:'Audit and auto-fix GitHub Actions',
+    example:'Inspect 18 findings across pr-triage.yml and release-pipeline.yml on the Attack-Path graph, then press Simulate All Safe Fixes or open Auto-Fix Unified Diff to watch posture jump from 24 (F) to 59 (D) with 11 YAML patches.',
+    keywords:'github actions workflow workflows yaml ci cd security sast auditor audit supply chain pull_request_target pwn request script injection permissions pin sha self hosted runner auto fix diff patch sarif rust',
+    cli:'quick-start',
+  },
+  {
+    id:'miglock',name:'miglock',category:'Developer tools',icon:'database-zap',tint:'gold',
+    task:'Catch SQL migration table locks',
+    example:'Inspect PostgreSQL (Unsafe) to see 10 blocking statements and 14 hazards including ACCESS EXCLUSIVE table rewrites. Open Unsafe vs Safe Rewrite to review the three-phase zero-downtime SQL plan, or switch to MySQL and SQLite.',
+    keywords:'sql database migration migrations postgres postgresql mysql sqlite ddl lock locks table rewrite access exclusive share concurrently zero downtime expand contract alter index squawk strong migrations sarif rust',
+    cli:'quick-start',
+  },
+  {
+    id:'rulesmith',name:'rulesmith',category:'Developer tools',icon:'file-sliders',tint:'lilac',
+    task:'Sync AI rules and MCP configs',
+    example:'Inspect the drifted Acme Monorepo topology across AGENTS.md, CLAUDE.md, Cursor .mdc, Copilot, Windsurf, Gemini and Codex TOML. Press Sync All Agents to resolve 12 errors and 3 warnings or switch to MCP JSON to TOML.',
+    keywords:'ai llm agent agents coding rules agents md claude md cursor mdc copilot instructions windsurfrules gemini md codex toml mcp json config drift sync translator compiler hardcoded credentials sanitize env token o200k sarif typescript',
+    cli:'quick-start',
+  },
+  {
+    id:'binshield',name:'binshield',category:'Developer tools',icon:'binary',tint:'sky',
+    task:'Audit binary hardening and entropy',
+    example:'Compare PE32+ v2 (Grade F, 7.95 packed .upx0 entropy, RWX section and leaked PDB path) against ELF64, Mach-O 64 and WASM, open Release Diff (v1 to v2), or drop any local .exe, .elf, .dylib or .wasm file offline.',
+    keywords:'binary binaries executable hardening security checksec pe pe32 elf elf64 macho mach o wasm webassembly entropy packed rwx pdb leak leaked path paths dwarf aslr dep cfg relro pie canary diff regression reverse engineering sarif rust',
+    cli:'quick-start',
+  },
+  {
     id:'hookguard',name:'hookguard',category:'Developer tools',icon:'shield-check',tint:'mint',
     task:'Guard AI agent tool hooks',
     example:'Run git push --force origin main in the live playground to watch the Rust token parser block it in under a millisecond with remediation guidance. Inspect the 22-case policy suite and export SARIF 2.1.0.',

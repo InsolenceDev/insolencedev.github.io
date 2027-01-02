@@ -5,7 +5,7 @@ import {catalog, categories, findTools, profile} from '../src/catalog.js'
 const ids = (query, category) => findTools(query, category).map(tool => tool.id)
 
 test('each directory entry has a distinct app, working example and source destination', () => {
-  assert.equal(catalog.length, 31)
+  assert.equal(catalog.length, 35)
   assert.equal(new Set(catalog.map(tool => tool.id)).size, catalog.length)
   assert.equal(profile, 'https://github.com/InsolenceDev')
   for (const tool of catalog) {
@@ -44,6 +44,18 @@ test('empty searches and category filters keep the curated order', () => {
 
 test('plain-language queries find tools without knowing their names', () => {
   for (const [query, id] of [
+    ['audit GitHub Actions', 'actshield'],
+    ['pwn request script injection', 'actshield'],
+    ['GitHub Actions auto fix', 'actshield'],
+    ['SQL migration locks', 'miglock'],
+    ['PostgreSQL ACCESS EXCLUSIVE lock', 'miglock'],
+    ['zero downtime migration rewrite', 'miglock'],
+    ['sync AI agent rules', 'rulesmith'],
+    ['Cursor mdc Codex TOML sync', 'rulesmith'],
+    ['MCP JSON to TOML', 'rulesmith'],
+    ['binary hardening checksec', 'binshield'],
+    ['PE ELF Mach-O WASM entropy', 'binshield'],
+    ['leaked PDB path binary diff', 'binshield'],
     ['guard AI agent hooks', 'hookguard'],
     ['Claude Code PreToolUse firewall', 'hookguard'],
     ['block git push force', 'hookguard'],
@@ -113,6 +125,10 @@ test('plain-language queries find tools without knowing their names', () => {
 
 test('developer project descriptions and CLI links also work as searches', () => {
   for (const [query, id] of [
+    ['Audit and auto-fix GitHub Actions', 'actshield'],
+    ['Catch SQL migration table locks', 'miglock'],
+    ['Sync AI rules and MCP configs', 'rulesmith'],
+    ['Audit binary hardening and entropy', 'binshield'],
     ['Guard AI agent tool hooks', 'hookguard'],
     ['PreToolUse safety policy', 'hookguard'],
     ['Catch .env and config drift', 'envdrift'],
@@ -137,6 +153,7 @@ test('developer project descriptions and CLI links also work as searches', () =>
 
 test('developer tools are featured in order and link to local CLI instructions', () => {
   const dev = [
+    'actshield', 'miglock', 'rulesmith', 'binshield',
     'hookguard', 'envdrift', 'kinetic-hooks', 'gitpulse', 'promptdiff',
     'mcprobe', 'ctxpack', 'traceflame', 'streamstub', 'evaldelta', 'schemashift', 'bundletrail',
   ]
@@ -150,9 +167,9 @@ test('developer tools are featured in order and link to local CLI instructions',
   }
   assert.deepEqual(ids('ci'), dev)
   assert.deepEqual(ids('command line'), [...devCli, 'byteplot'])
-  // hookguard and Traceflame say AI in their tasks, so they outrank keyword matches.
+  // rulesmith, hookguard and Traceflame say AI in their tasks, so they outrank keyword matches.
   assert.deepEqual(ids('ai', 'Developer tools'), [
-    'hookguard', 'traceflame', 'promptdiff', 'mcprobe', 'ctxpack', 'streamstub', 'evaldelta',
+    'rulesmith', 'hookguard', 'traceflame', 'promptdiff', 'mcprobe', 'ctxpack', 'streamstub', 'evaldelta',
   ])
 })
 

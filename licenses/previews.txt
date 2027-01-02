@@ -38,13 +38,20 @@ https://github.com/InsolenceDev/leafbind
 
 Developer tools
 
-The twelve developer previews show a synthetic AI-agent hook policy suite, a
-fictional polyglot repository with synthetic .env drift, an interactive RK4
-spring physics playground, a simulated Git hook pipeline, a sample AGENTS.md
-prompt diff, two snapshots of a fictional MCP server, a sample payments
-repository with fake credentials, a synthetic coding-agent session, a synthetic
-rate-limit fixture, sample support replies, a fictional Orders API and example
-esbuild output.
+The sixteen developer previews show synthetic vulnerable and hardened GitHub
+Actions workflows, synthetic PostgreSQL/MySQL/SQLite migrations with safe
+multi-phase rewrites, a fictional drifted multi-agent AI rules and MCP
+repository, synthetic PE/ELF/Mach-O/WebAssembly binary fixtures, a synthetic
+AI-agent hook policy suite, a fictional polyglot repository with synthetic .env
+drift, an interactive RK4 spring physics playground, a simulated Git hook
+pipeline, a sample AGENTS.md prompt diff, two snapshots of a fictional MCP
+server, a sample payments repository with fake credentials, a synthetic
+coding-agent session, a synthetic rate-limit fixture, sample support replies, a
+fictional Orders API and example esbuild output.
+https://github.com/InsolenceDev/actshield
+https://github.com/InsolenceDev/miglock
+https://github.com/InsolenceDev/rulesmith
+https://github.com/InsolenceDev/binshield
 https://github.com/InsolenceDev/hookguard
 https://github.com/InsolenceDev/envdrift
 https://github.com/InsolenceDev/kinetic-hooks
@@ -68,5 +75,6 @@ https://github.com/InsolenceDev/rowshift/blob/main/public/NOTICE.txt
 The other applications are MIT licensed. The MIT terms appear in this
 directory's LICENSE. The photograph above retains its separate license.
 Copyright (c) 2026 Insolence (Chromatic Proof, Pressmark, mcprobe, hookguard,
-envdrift, kinetic-hooks, gitpulse and promptdiff)
+envdrift, kinetic-hooks, gitpulse, promptdiff, actshield, miglock, rulesmith
+and binshield)
 Copyright (c) 2026 InsolenceDev (the other MIT-licensed applications)
