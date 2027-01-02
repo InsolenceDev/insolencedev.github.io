@@ -15,7 +15,7 @@ test('each directory entry has a distinct app, working example and source destin
       assert.ok(tool[key]?.trim(), `${tool.id} has no ${key}`)
     }
     assert.equal(tool.source, `${profile}/${tool.id}`)
-    if (tool.cli) assert.match(tool.cli, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+    if (tool.cli) assert.match(tool.cli, /^[a-z0-9]+(-+[a-z0-9]+)*$/)
     const demo = new URL(tool.href)
     assert.equal(demo.origin, 'https://insolencedev.github.io')
     assert.equal(demo.pathname, `/${tool.id}/`)

@@ -77,7 +77,7 @@ export const catalog = [
     task:'Pack a codebase into LLM context',
     example:'Switch from Skeleton to Full to watch acme-payments grow from 2,512 to 6,009 tokens. Open Redaction Audit to review the five secrets and two local paths removed before packing.',
     keywords:'ai llm prompt context window repository repo source code pack packer packing token tokens budget skeleton compress compression secret secrets safe redact redaction gitignore git diff xml markdown rust claude',
-    cli:'quick-start',
+    cli:'installation--quick-start',
   },
   {
     id:'traceflame',name:'Traceflame',category:'Developer tools',icon:'flame',tint:'peach',
